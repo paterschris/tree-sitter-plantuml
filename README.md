@@ -9,7 +9,6 @@ PlantUML is many small languages behind one `@startuml`, so this grammar doesn't
 - Declaration and control keywords (`class`, `actor`, `alt`, `if`, `skinparam`, ...), only where they start a line, plus `as`, `then`, `of` and a few others mid-line.
 - Arrows of every shape (`->`, `<|--`, `o--`, `-[#red]->`, `-up->`, `->x`), and the message after an arrow's `:`, which is never read as more syntax.
 - Strings, `<<stereotypes>>`, `#colors`, `[bracketed]` names, numbers, and the text of `title`, `header`, `note` and activity `:actions;`.
-
 - Notes, legends, titles and headers that span lines up to their `end` line, as text.
 - `alt`/`else`/`loop`/`group` labels, `if (...) then (yes)` conditions, swimlanes, `== separators ==`, `...` delays and `|||` spacing.
 - Mind map and work breakdown items (`**`, `+_`, `**[#Orange]`), only inside `@startmindmap` and `@startwbs`, so a class member written `- Object[] data` stays a member.
