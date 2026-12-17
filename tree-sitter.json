@@ -5,16 +5,29 @@
       "camelcase": "PlantUML",
       "scope": "source.plantuml",
       "path": ".",
-      "file-types": ["puml", "plantuml", "pu", "iuml", "wsd"],
-      "highlights": "queries/highlights.scm"
+      "file-types": [
+        "puml",
+        "plantuml",
+        "pu",
+        "iuml",
+        "wsd"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm"
     }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
     "description": "PlantUML grammar for tree-sitter, written for Lathe's syntax highlighting",
-    "authors": [{ "name": "Chris Paterson" }],
-    "links": { "repository": "https://github.com/paterschris/tree-sitter-plantuml" }
+    "authors": [
+      {
+        "name": "Chris Paterson"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/paterschris/tree-sitter-plantuml"
+    }
   },
   "bindings": {}
 }

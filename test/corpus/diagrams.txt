@@ -155,8 +155,8 @@ stop
       text: (text)))
   (statement
     (bracketed)
-    (identifier)
-    (identifier)
+    (inline_keyword)
+    (inline_keyword)
     (bracketed)
     (symbol)
     (identifier)

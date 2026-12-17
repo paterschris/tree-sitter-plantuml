@@ -1,5 +1,46 @@
 [
   {
+    "type": "block_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "block_label",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "diagram_end",
     "named": true,
     "fields": {},
@@ -60,11 +101,19 @@
       "required": false,
       "types": [
         {
+          "type": "arrow",
+          "named": true
+        },
+        {
           "type": "bracketed",
           "named": true
         },
         {
           "type": "color",
+          "named": true
+        },
+        {
+          "type": "date",
           "named": true
         },
         {
@@ -135,25 +184,29 @@
     "fields": {}
   },
   {
-    "type": "message",
+    "type": "legend",
     "named": true,
     "fields": {
-      "text": {
+      "body": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "text",
+            "type": "block_body",
             "named": true
           }
         ]
-      }
-    }
-  },
-  {
-    "type": "note",
-    "named": true,
-    "fields": {
+      },
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
       "keyword": {
         "multiple": false,
         "required": true,
@@ -175,6 +228,134 @@
         },
         {
           "type": "color",
+          "named": true
+        },
+        {
+          "type": "date",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_keyword",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "stereotype",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "list_item",
+    "named": true,
+    "fields": {
+      "marker": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "list_marker",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "message",
+    "named": true,
+    "fields": {
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "note",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "end": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bracketed",
+          "named": true
+        },
+        {
+          "type": "color",
+          "named": true
+        },
+        {
+          "type": "date",
           "named": true
         },
         {
@@ -233,6 +414,10 @@
           "named": true
         },
         {
+          "type": "date",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -264,6 +449,57 @@
     }
   },
   {
+    "type": "raw_body",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "raw_diagram",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "raw_body",
+            "named": true
+          }
+        ]
+      },
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "rest_of_line",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -277,7 +513,15 @@
           "named": true
         },
         {
+          "type": "block_label",
+          "named": true
+        },
+        {
           "type": "comment",
+          "named": true
+        },
+        {
+          "type": "delay",
           "named": true
         },
         {
@@ -297,7 +541,23 @@
           "named": true
         },
         {
+          "type": "legend",
+          "named": true
+        },
+        {
           "type": "note",
+          "named": true
+        },
+        {
+          "type": "raw_diagram",
+          "named": true
+        },
+        {
+          "type": "separator",
+          "named": true
+        },
+        {
+          "type": "spacing",
           "named": true
         },
         {
@@ -305,7 +565,19 @@
           "named": true
         },
         {
+          "type": "swimlane",
+          "named": true
+        },
+        {
+          "type": "text_block",
+          "named": true
+        },
+        {
           "type": "text_line",
+          "named": true
+        },
+        {
+          "type": "tree_diagram",
           "named": true
         }
       ]
@@ -340,6 +612,10 @@
         },
         {
           "type": "color",
+          "named": true
+        },
+        {
+          "type": "date",
           "named": true
         },
         {
@@ -378,6 +654,72 @@
     }
   },
   {
+    "type": "string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_body",
+            "named": true
+          }
+        ]
+      },
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "text_line",
     "named": true,
     "fields": {
@@ -393,7 +735,7 @@
       },
       "text": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "text",
@@ -402,6 +744,84 @@
         ]
       }
     }
+  },
+  {
+    "type": "tree_diagram",
+    "named": true,
+    "fields": {
+      "end": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "keyword",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "rest_of_line",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "include",
+          "named": true
+        },
+        {
+          "type": "legend",
+          "named": true
+        },
+        {
+          "type": "list_item",
+          "named": true
+        },
+        {
+          "type": "statement",
+          "named": true
+        },
+        {
+          "type": "text_block",
+          "named": true
+        },
+        {
+          "type": "text_line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "\"",
+    "named": false
   },
   {
     "type": "(",
@@ -425,6 +845,10 @@
   },
   {
     "type": "=",
+    "named": false
+  },
+  {
+    "type": "Project",
     "named": false
   },
   {
@@ -452,6 +876,10 @@
     "named": false
   },
   {
+    "type": "after",
+    "named": false
+  },
+  {
     "type": "again",
     "named": false
   },
@@ -468,7 +896,7 @@
     "named": false
   },
   {
-    "type": "alt",
+    "type": "and",
     "named": false
   },
   {
@@ -492,11 +920,23 @@
     "named": false
   },
   {
+    "type": "at",
+    "named": false
+  },
+  {
     "type": "autoactivate",
     "named": false
   },
   {
     "type": "autonumber",
+    "named": false
+  },
+  {
+    "type": "backward",
+    "named": false
+  },
+  {
+    "type": "before",
     "named": false
   },
   {
@@ -519,10 +959,6 @@
   {
     "type": "bracketed",
     "named": true
-  },
-  {
-    "type": "break",
-    "named": false
   },
   {
     "type": "card",
@@ -569,16 +1005,20 @@
     "named": false
   },
   {
-    "type": "critical",
-    "named": false
-  },
-  {
     "type": "database",
     "named": false
   },
   {
+    "type": "date",
+    "named": true
+  },
+  {
     "type": "deactivate",
     "named": false
+  },
+  {
+    "type": "delay",
+    "named": true
   },
   {
     "type": "destroy",
@@ -601,10 +1041,6 @@
     "named": true
   },
   {
-    "type": "else",
-    "named": false
-  },
-  {
     "type": "elseif",
     "named": false
   },
@@ -614,6 +1050,10 @@
   },
   {
     "type": "endif",
+    "named": false
+  },
+  {
+    "type": "ends",
     "named": false
   },
   {
@@ -631,6 +1071,10 @@
   {
     "type": "enum",
     "named": false
+  },
+  {
+    "type": "escape_sequence",
+    "named": true
   },
   {
     "type": "exception",
@@ -657,7 +1101,11 @@
     "named": false
   },
   {
-    "type": "group",
+    "type": "goto",
+    "named": false
+  },
+  {
+    "type": "happens",
     "named": false
   },
   {
@@ -701,6 +1149,10 @@
     "named": false
   },
   {
+    "type": "lasts",
+    "named": false
+  },
+  {
     "type": "left",
     "named": false
   },
@@ -710,8 +1162,8 @@
     "extra": true
   },
   {
-    "type": "loop",
-    "named": false
+    "type": "list_marker",
+    "named": true
   },
   {
     "type": "map",
@@ -738,6 +1190,10 @@
     "named": false
   },
   {
+    "type": "not",
+    "named": false
+  },
+  {
     "type": "number",
     "named": true
   },
@@ -754,19 +1210,11 @@
     "named": false
   },
   {
-    "type": "opt",
-    "named": false
-  },
-  {
     "type": "over",
     "named": false
   },
   {
     "type": "package",
-    "named": false
-  },
-  {
-    "type": "par",
     "named": false
   },
   {
@@ -783,6 +1231,18 @@
   },
   {
     "type": "person",
+    "named": false
+  },
+  {
+    "type": "port",
+    "named": false
+  },
+  {
+    "type": "portin",
+    "named": false
+  },
+  {
+    "type": "portout",
     "named": false
   },
   {
@@ -818,6 +1278,10 @@
     "named": false
   },
   {
+    "type": "requires",
+    "named": false
+  },
+  {
     "type": "rest_of_line",
     "named": true
   },
@@ -842,6 +1306,10 @@
     "named": false
   },
   {
+    "type": "separator",
+    "named": true
+  },
+  {
     "type": "set",
     "named": false
   },
@@ -858,6 +1326,10 @@
     "named": false
   },
   {
+    "type": "spacing",
+    "named": true
+  },
+  {
     "type": "split",
     "named": false
   },
@@ -871,6 +1343,10 @@
   },
   {
     "type": "start",
+    "named": false
+  },
+  {
+    "type": "starts",
     "named": false
   },
   {
@@ -894,10 +1370,6 @@
     "named": false
   },
   {
-    "type": "string",
-    "named": true
-  },
-  {
     "type": "struct",
     "named": false
   },
@@ -911,7 +1383,7 @@
   },
   {
     "type": "swimlane",
-    "named": false
+    "named": true
   },
   {
     "type": "switch",
@@ -922,11 +1394,11 @@
     "named": true
   },
   {
-    "type": "text",
-    "named": true
+    "type": "then",
+    "named": false
   },
   {
-    "type": "then",
+    "type": "to",
     "named": false
   },
   {

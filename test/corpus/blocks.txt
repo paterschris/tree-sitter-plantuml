@@ -1,0 +1,251 @@
+================================================================================
+Multi-line notes keep their text as text
+================================================================================
+
+note right of Alice
+  start the end
+  Alice -> Bob : not an arrow
+end note
+note over A, B : one line
+note "floating" as N1
+rnote over Bob
+  hi
+endrnote
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (note
+    keyword: (keyword)
+    (identifier)
+    (inline_keyword)
+    (identifier)
+    body: (block_body
+      (text)
+      (text))
+    end: (keyword))
+  (note
+    keyword: (keyword)
+    (inline_keyword)
+    (identifier)
+    (identifier)
+    (message
+      text: (text)))
+  (note
+    keyword: (keyword)
+    (string)
+    (inline_keyword)
+    (identifier))
+  (note
+    keyword: (keyword)
+    (inline_keyword)
+    (identifier)
+    body: (block_body
+      (text))
+    end: (keyword)))
+
+================================================================================
+Titles, legends and captions
+================================================================================
+
+title One line
+title
+  Several
+  lines
+end title
+legend right
+  Key: **bold**
+endlegend
+caption Figure 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (text_line
+    keyword: (keyword)
+    text: (text))
+  (text_block
+    keyword: (keyword)
+    body: (block_body
+      (text)
+      (text))
+    end: (keyword))
+  (legend
+    keyword: (keyword)
+    (identifier)
+    body: (block_body
+      (text))
+    end: (keyword))
+  (text_line
+    keyword: (keyword)
+    text: (text)))
+
+================================================================================
+JSON and YAML bodies stay whole
+================================================================================
+
+@startjson
+{
+  "start": "isn't a keyword here",
+  "list": [1, 2]
+}
+@endjson
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (raw_diagram
+    kind: (keyword)
+    body: (raw_body)
+    end: (keyword)))
+
+================================================================================
+Escapes in strings and messages
+================================================================================
+
+Alice -> Bob : first\nsecond
+participant "Two\nlines" as P
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)
+    (message
+      text: (text
+        (escape_sequence))))
+  (statement
+    keyword: (keyword)
+    (string
+      (escape_sequence))
+    (inline_keyword)
+    (identifier)))
+
+================================================================================
+Swimlanes, separators, delays and spacing
+================================================================================
+
+|Lane one|
+|#pink|Lane two|
+== Initialization ==
+... 5 minutes later ...
+|||
+||45||
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (swimlane)
+  (swimlane)
+  (separator)
+  (delay)
+  (spacing)
+  (spacing))
+
+================================================================================
+Mind map items, only in mind maps
+================================================================================
+
+@startmindmap
+* Root
+** Child with text
+**[#Orange] Colored
++_ Boxless
+left side
+@endmindmap
+class Foo {
+  - Object[] data
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (tree_diagram
+    kind: (keyword)
+    (list_item
+      marker: (list_marker)
+      text: (text))
+    (list_item
+      marker: (list_marker)
+      text: (text))
+    (list_item
+      marker: (list_marker)
+      text: (text))
+    (list_item
+      marker: (list_marker)
+      text: (text))
+    (statement
+      keyword: (keyword)
+      (identifier))
+    end: (keyword))
+  (statement
+    keyword: (keyword)
+    (identifier))
+  (statement
+    (symbol)
+    (identifier)
+    (bracketed)
+    (identifier))
+  (statement))
+
+================================================================================
+Preprocessor variables, procedures and dates
+================================================================================
+
+!$count = 3
+!procedure $box($name)
+Project starts 2026-12-14
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    name: (directive_name)
+    (number))
+  (directive
+    name: (directive_name)
+    (identifier)
+    (parenthesized
+      (identifier)))
+  (statement
+    keyword: (keyword)
+    (inline_keyword)
+    (date)))
+
+================================================================================
+Block labels, multi-line actions and actors
+================================================================================
+
+alt successful case
+else (no)
+end
+:first line
+ second line;
+:send>
+:User: --> (Use)
+Alice o\\-- Bob
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_label
+    keyword: (keyword)
+    label: (text))
+  (block_label
+    keyword: (keyword)
+    label: (text))
+  (statement
+    keyword: (keyword))
+  (action)
+  (action)
+  (statement
+    (identifier)
+    (arrow)
+    (parenthesized
+      (identifier)))
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)))
