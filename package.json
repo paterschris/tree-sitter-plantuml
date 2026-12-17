@@ -1,0 +1,14 @@
+{
+  "name": "tree-sitter-plantuml-lathe",
+  "version": "0.1.0",
+  "description": "A PlantUML grammar for tree-sitter, written for Lathe's syntax highlighting",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.27.3"
+  }
+}

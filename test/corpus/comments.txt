@@ -1,0 +1,93 @@
+================================================================================
+A quote only starts a comment at the start of a line
+================================================================================
+
+' a comment
+  ' an indented comment
+key: &'static str
+Alice -> Bob : don't stop
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (statement
+    (identifier)
+    (symbol)
+    (symbol)
+    (identifier)
+    (identifier))
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)
+    (message
+      text: (text))))
+
+================================================================================
+Apostrophes don't open strings across lines
+================================================================================
+
+class Foo {
+  key: &'static str
+}
+class Bar {
+  selected: Option<&'static str>
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    keyword: (keyword)
+    (identifier))
+  (statement
+    (identifier)
+    (symbol)
+    (symbol)
+    (identifier)
+    (identifier))
+  (statement)
+  (statement
+    keyword: (keyword)
+    (identifier))
+  (statement
+    (identifier)
+    (identifier)
+    (symbol)
+    (symbol)
+    (symbol)
+    (identifier)
+    (identifier)
+    (symbol))
+  (statement))
+
+================================================================================
+Block comments
+================================================================================
+
+/' one line '/
+Alice -> Bob /' inline '/ : hi
+/'
+  several
+  lines, with a ' inside
+'/
+Bob -> Alice
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (block_comment)
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)
+    (block_comment)
+    (message
+      text: (text)))
+  (block_comment)
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)))

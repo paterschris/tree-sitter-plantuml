@@ -1,0 +1,202 @@
+================================================================================
+Start, end, title and preprocessor
+================================================================================
+
+@startuml sequence
+!include shared/style.iuml
+!theme plain
+title Signing in: with a passkey
+@enduml
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_start
+    kind: (keyword)
+    name: (rest_of_line))
+  (include
+    directive: (directive_name)
+    path: (path))
+  (directive
+    name: (directive_name)
+    (identifier))
+  (text_line
+    keyword: (keyword)
+    text: (text))
+  (diagram_end
+    (keyword)))
+
+================================================================================
+Arrows of many shapes
+================================================================================
+
+A -> B
+A --> B
+A <-- B
+A ..> B
+A <|-- B
+A <|.. B
+A o-- B
+A *-- B
+A --o B
+A -[#red]-> B
+A -up-> B
+A ->x B
+A <-> B
+A ->* B
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier))
+  (statement (identifier) (arrow) (identifier)))
+
+================================================================================
+Messages, multiplicities and keywords in messages
+================================================================================
+
+PanelLayout "1" o-- "*" PanelRef : tabs
+Alice -> Bob : start the end as soon as possible
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (identifier)
+    (string)
+    (arrow)
+    (string)
+    (identifier)
+    (message
+      text: (text)))
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)
+    (message
+      text: (text))))
+
+================================================================================
+Declarations
+================================================================================
+
+participant "Auth Server" as Auth #LightBlue
+class Foo <<Entity>> extends Bar
+skinparam component {
+  BackgroundColor #F5E6D3
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    keyword: (keyword)
+    (string)
+    (inline_keyword)
+    (identifier)
+    (color))
+  (statement
+    keyword: (keyword)
+    (identifier)
+    (stereotype)
+    (inline_keyword)
+    (identifier))
+  (statement
+    keyword: (keyword)
+    (identifier))
+  (statement
+    (identifier)
+    (color))
+  (statement))
+
+================================================================================
+Activities, notes and Gantt tasks
+================================================================================
+
+start
+:Bump the version;
+if (Clean?) then (yes)
+note right of Alice : a note
+[Beta] happens at [Preview]'s end
+stop
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    keyword: (keyword))
+  (action)
+  (statement
+    keyword: (keyword)
+    (parenthesized
+      (identifier)
+      (symbol))
+    (inline_keyword)
+    (parenthesized
+      (identifier)))
+  (note
+    keyword: (keyword)
+    (identifier)
+    (inline_keyword)
+    (identifier)
+    (message
+      text: (text)))
+  (statement
+    (bracketed)
+    (identifier)
+    (identifier)
+    (bracketed)
+    (symbol)
+    (identifier)
+    (identifier))
+  (statement
+    keyword: (keyword)))
+
+================================================================================
+Last line without a newline
+================================================================================
+
+@enduml
+--------------------------------------------------------------------------------
+
+(source_file
+  (diagram_end
+    (keyword)))
+
+================================================================================
+A stray parenthesis only affects its own line
+================================================================================
+
+Alice -> Bob : smile :(
+class Foo (
+Bob -> Alice
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)
+    (message
+      text: (text)))
+  (statement
+    keyword: (keyword)
+    (identifier))
+  (ERROR)
+  (statement
+    (identifier)
+    (arrow)
+    (identifier)))
