@@ -108,6 +108,22 @@
   .
   (identifier) @type)
 
+; With a multiplicity or role between the name and the arrow:
+; `PanelLayout "1" o-- "*" PanelRef`.
+(statement
+  (identifier) @type
+  .
+  (string)
+  .
+  (arrow))
+
+(statement
+  (arrow)
+  .
+  (string)
+  .
+  (identifier) @type)
+
 ; Use cases: `(Use the app)`, `User -> (Start)`.
 (statement
   (parenthesized) @string.special
